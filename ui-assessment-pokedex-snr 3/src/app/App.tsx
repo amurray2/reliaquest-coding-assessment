@@ -3,9 +3,10 @@ import { createUseStyles } from 'react-jss';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LayoutProvider } from '../contexts';
 import { Nav } from '../components';
-import { ApolloProvider } from '@apollo/client';
+// I had to change this to get it to work in my env.
+import { ApolloProvider } from '@apollo/client/react';
 import { client } from './client';
-import { ListPage, Home } from '../screens';
+import { ListPage, Home, NotFoundPage } from '../screens';
 
 function App() {
   const classes = useStyles();
@@ -19,7 +20,8 @@ function App() {
               <div className={classes.scrollableArea}>
                 <Routes>
                   <Route path="/" element={<Home />} />
-                  <Route path="/pokemon" element={<ListPage />} />
+                  <Route path="/pokemon/:pkmName?" element={<ListPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </div>
             </div>
