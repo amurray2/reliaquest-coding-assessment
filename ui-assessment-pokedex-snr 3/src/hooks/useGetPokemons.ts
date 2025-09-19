@@ -1,11 +1,28 @@
 import { useMemo } from 'react';
-import { useQuery } from '@apollo/react-hooks';
+// I had to change this to get the app to run in my environemnt
+import { useQuery } from '@apollo/client/react';
 import gql from 'graphql-tag';
 
 export type Pokemon = {
   id: string;
   name: string;
+  number: number;
+  types: string[];
+  image: string;
+  classification?: string;
+  fleeRate?: number;
+  maxCP?: number;
+  maxHP?: number;
+  resistant?: string[];
+  weaknesses?: string[];
+  height?: PokemonHeightWeight;
+  weight?: PokemonHeightWeight;
 };
+
+export type PokemonHeightWeight = {
+  maximum: string;
+  minimum: string;
+}
 
 export type PokemonOption = {
   value: Pokemon['id'];
@@ -16,7 +33,10 @@ export const GET_POKEMONS = gql`
   query pokemons($first: Int!) {
     pokemons(first: $first) {
       id
+      number
       name
+      types
+      image
     }
   }
 `;
